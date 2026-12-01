@@ -1,103 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Грация — Женский дневник</title>
+  <title>Отель «Панорама» — Номера и отдых</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
 </head>
-<body class="theme-pion">
+<body>
 
-  <header>
-    <h1>Грация</h1>
-    <p id="user-greeting">Твой личный ритм красоты</p>
-    <button onclick="openSettings()">⚙ Настроить</button>
+  <header class="hero">
+    <h1>Бутик-отель «Панорама»</h1>
+    <p>Комфортный отдых, спа-зона и панорамные номера</p>
+    <a href="#booking" class="btn">Забронировать номер</a>
   </header>
 
-  <main>
-    <!-- Вкладка 1: Сегодня -->
-    <section id="tab-today" class="tab active">
+  <section class="container">
+    <h2>Наши номера и территория</h2>
+    <div class="gallery" id="gallery">
       <div class="card">
-        <h3>Калории: <span id="kkal-now">0</span> / <span id="kkal-goal">1500</span></h3>
-        <progress id="kkal-bar" value="0" max="1500"></progress>
-      </div>
-
-      <div class="card">
-        <h3>Вода: <span id="water-now">0</span> / <span id="water-goal">2000</span> мл</h3>
-        <progress id="water-bar" value="0" max="2000"></progress>
-        <div class="row">
-          <button onclick="addWater(250)">+250 мл</button>
-          <button onclick="addWater(500)">+500 мл</button>
+        <img src="media/lux.jpg" alt="Номер Люкс">
+        <div class="card-body">
+          <h3>Номер «Люкс Панорама»</h3>
+          <p>Двуспальная кровать, вид на парк, завтрак включён — <b>7 500 ₽ / сутки</b></p>
         </div>
       </div>
-
       <div class="card">
-        <h3>Замеры фигуры</h3>
-        <input type="number" id="weight-input" placeholder="Вес (кг)">
-        <input type="number" id="waist-input" placeholder="Талия (см)">
-        <button onclick="saveBody()">Сохранить замеры</button>
-      </div>
-    </section>
-
-    <!-- Вкладка 2: Еда и Меню -->
-    <section id="tab-food" class="tab" style="display:none;">
-      <div class="card">
-        <h3>Готовое меню на неделю</h3>
-        <div id="week-days" style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">
-          <button onclick="showDayMenu('Пн')">Пн</button>
-          <button onclick="showDayMenu('Вт')">Вт</button>
-          <button onclick="showDayMenu('Ср')">Ср</button>
-          <button onclick="showDayMenu('Чт')">Чт</button>
-          <button onclick="showDayMenu('Пт')">Пт</button>
-          <button onclick="showDayMenu('Сб')">Сб</button>
-          <button onclick="showDayMenu('Вс')">Вс</button>
+        <img src="media/std.jpg" alt="Стандарт Плюс">
+        <div class="card-body">
+          <h3>Номер «Стандарт Плюс»</h3>
+          <p>Уютный интерьер, рабочая зона, Wi-Fi и кофемашина — <b>4 900 ₽ / сутки</b></p>
         </div>
-        <div id="menu-content"></div>
       </div>
-
       <div class="card">
-        <h3>Добавить своё блюдо</h3>
-        <input type="text" id="food-name" placeholder="Название блюда">
-        <input type="number" id="food-kkal" placeholder="Калории">
-        <button onclick="addCustomFood()">+ Добавить</button>
-        <ul id="food-list"></ul>
+        <img src="media/spa.jpg" alt="Бассейн и СПА">
+        <div class="card-body">
+          <h3>Бассейн и лаунж-зона</h3>
+          <p>Тёплый бассейн под открытым небом и зона отдыха для гостей отеля</p>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <!-- Вкладка 3: Тренировка 7 мин -->
-    <section id="tab-sport" class="tab" style="display:none;">
-      <div class="card">
-        <h3>Экспресс-тренировка (7 минут)</h3>
-        <h2 id="timer-display">07:00</h2>
-        <button onclick="startTimer()">Старт</button>
-        <button onclick="stopTimer()">Стоп</button>
-      </div>
-    </section>
-  </main>
+    <div class="upload-box">
+      <label for="mediaUpload" class="btn-outline">+ Загрузить свои фото или видео</label>
+      <input type="file" id="mediaUpload" accept="image/*,video/*" multiple hidden>
+    </div>
+  </section>
 
-  <!-- Окно самонастройки -->
-  <div id="settings-modal" style="display:none;" class="card">
-    <h3>Настройка под себя</h3>
-    <input type="text" id="set-name" placeholder="Ваше имя">
-    <input type="number" id="set-kkal" placeholder="Цель калорий (напр. 1500)">
-    <input type="number" id="set-water" placeholder="Цель воды (напр. 2000)">
-    <select id="set-theme">
-      <option value="theme-pion">Шёлковый пион</option>
-      <option value="theme-mint">Мятный шёлк</option>
-      <option value="theme-lavender">Лавандовый мусс</option>
-    </select>
-    <button onclick="saveSettings()">Сохранить</button>
+  <section class="container">
+    <h2>Видеообзор отеля</h2>
+    <div class="video-wrap" id="videoWrap">
+      <video id="hotelVideo" controls playsinline>
+        <source src="media/video.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section class="container" id="booking">
+    <h2>Быстрая бронь номера</h2>
+    <form id="bookingForm" class="form">
+      <input type="text" id="guestName" placeholder="Ваше имя" required>
+      <input type="tel" id="guestPhone" placeholder="Телефон для связи" required>
+      <select id="roomType">
+        <option value="Люкс Панорама (7 500 ₽)">Люкс Панорама — 7 500 ₽</option>
+        <option value="Стандарт Плюс (4 900 ₽)">Стандарт Плюс — 4 900 ₽</option>
+      </select>
+      <input type="date" id="checkIn" required>
+      <button type="submit" class="btn">Отправить заявку</button>
+      <p id="statusMsg"></p>
+    </form>
+  </section>
+
+  <button id="aiToggle" class="ai-btn">💬 ИИ-админ</button>
+  <div id="aiBox" class="ai-box hidden">
+    <div class="ai-head">
+      <span>ИИ-администратор 24/7</span>
+      <button id="aiClose" type="button">✕</button>
+    </div>
+    <div id="aiChat" class="ai-chat">
+      <div class="msg bot">Здравствуйте! Я ИИ-администратор отеля «Панорама». Подсказать по ценам, заезду, парковке или завтракам?</div>
+    </div>
+    <form id="aiForm" class="ai-input">
+      <input type="text" id="aiText" placeholder="Напишите вопрос..." required>
+      <button type="submit">➤</button>
+    </form>
   </div>
 
-  <!-- Нижнее меню -->
-  <nav>
-    <button onclick="switchTab('today')">Сегодня</button>
-    <button onclick="switchTab('food')">Еда</button>
-    <button onclick="switchTab('sport')">Фитнес</button>
-  </nav>
-
-  <script src="menu.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
